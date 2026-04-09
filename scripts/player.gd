@@ -4,13 +4,16 @@ class_name Player
 const GRAVITY: float = 980.0
 const JUMP_VELOCITY: float = -400.0
 const HORIZONTAL_JUMP_SPEED: float = 250.0
+const FALL_MARGIN: float = 300.0
 
 var _spawn_position: Vector2 = Vector2.ZERO
 var _is_dead: bool = false
+var _death_y: float = 800.0
 
 
 func _ready() -> void:
 	_spawn_position = global_position
+	_death_y = _spawn_position.y + FALL_MARGIN
 
 
 func _physics_process(delta: float) -> void:
@@ -34,8 +37,7 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-	# Fall off screen death
-	if global_position.y > 800.0:
+	if global_position.y > _death_y:
 		die()
 
 
@@ -44,7 +46,6 @@ func die() -> void:
 		return
 	_is_dead = true
 	GameManager.add_death()
-	# Brief pause then respawn
 	var tween: Tween = create_tween()
 	tween.tween_interval(0.3)
 	tween.tween_callback(_respawn)

@@ -1,0 +1,266 @@
+[gd_scene load_steps=16 format=3 uid="uid://level75gen"]
+
+[ext_resource type="PackedScene" uid="uid://player001" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://goal001" path="res://scenes/goal.tscn" id="2_goal"]
+[ext_resource type="PackedScene" uid="uid://hud001" path="res://scenes/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" uid="uid://spike001" path="res://scenes/spike.tscn" id="4_spike"]
+[ext_resource type="PackedScene" uid="uid://sawblade001" path="res://scenes/saw_blade.tscn" id="5_saw"]
+[ext_resource type="PackedScene" uid="uid://pausemenu001" path="res://scenes/pause_menu.tscn" id="6_pause"]
+
+[sub_resource type="RectangleShape2D" id="plat0_shape"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="plat1_shape"]
+size = Vector2(64, 24)
+
+[sub_resource type="RectangleShape2D" id="plat2_shape"]
+size = Vector2(64, 24)
+
+[sub_resource type="RectangleShape2D" id="plat3_shape"]
+size = Vector2(64, 24)
+
+[sub_resource type="RectangleShape2D" id="plat4_shape"]
+size = Vector2(64, 24)
+
+[sub_resource type="RectangleShape2D" id="plat5_shape"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="plat6_shape"]
+size = Vector2(64, 24)
+
+[sub_resource type="RectangleShape2D" id="plat7_shape"]
+size = Vector2(64, 24)
+
+[sub_resource type="RectangleShape2D" id="plat8_shape"]
+size = Vector2(64, 24)
+
+[node name="Level75" type="Node2D"]
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("6_pause")]
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(100, 550)
+
+[node name="Goal" parent="." instance=ExtResource("2_goal")]
+position = Vector2(1100, 206)
+
+[node name="Platform1" type="StaticBody2D" parent="."]
+position = Vector2(184, 590)
+collision_layer = 2
+collision_mask = 0
+
+[node name="ColorRect" type="ColorRect" parent="Platform1"]
+offset_left = -24.0
+offset_top = -12.0
+offset_right = 24.0
+offset_bottom = 12.0
+color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1"]
+shape = SubResource("plat0_shape")
+
+[node name="Platform2" type="StaticBody2D" parent="."]
+position = Vector2(342, 545)
+collision_layer = 2
+collision_mask = 0
+
+[node name="ColorRect" type="ColorRect" parent="Platform2"]
+offset_left = -32.0
+offset_top = -12.0
+offset_right = 32.0
+offset_bottom = 12.0
+color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2"]
+shape = SubResource("plat1_shape")
+
+[node name="Platform3" type="StaticBody2D" parent="."]
+position = Vector2(418, 531)
+collision_layer = 2
+collision_mask = 0
+
+[node name="ColorRect" type="ColorRect" parent="Platform3"]
+offset_left = -32.0
+offset_top = -12.0
+offset_right = 32.0
+offset_bottom = 12.0
+color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform3"]
+shape = SubResource("plat2_shape")
+
+[node name="Platform4" type="StaticBody2D" parent="."]
+position = Vector2(543, 481)
+collision_layer = 2
+collision_mask = 0
+
+[node name="ColorRect" type="ColorRect" parent="Platform4"]
+offset_left = -32.0
+offset_top = -12.0
+offset_right = 32.0
+offset_bottom = 12.0
+color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform4"]
+shape = SubResource("plat3_shape")
+
+[node name="Platform5" type="StaticBody2D" parent="."]
+position = Vector2(614, 428)
+collision_layer = 2
+collision_mask = 0
+
+[node name="ColorRect" type="ColorRect" parent="Platform5"]
+offset_left = -32.0
+offset_top = -12.0
+offset_right = 32.0
+offset_bottom = 12.0
+color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform5"]
+shape = SubResource("plat4_shape")
+
+[node name="Platform6" type="StaticBody2D" parent="."]
+position = Vector2(757, 392)
+collision_layer = 2
+collision_mask = 0
+
+[node name="ColorRect" type="ColorRect" parent="Platform6"]
+offset_left = -24.0
+offset_top = -12.0
+offset_right = 24.0
+offset_bottom = 12.0
+color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform6"]
+shape = SubResource("plat5_shape")
+
+[node name="Platform7" type="StaticBody2D" parent="."]
+position = Vector2(854, 329)
+collision_layer = 2
+collision_mask = 0
+
+[node name="ColorRect" type="ColorRect" parent="Platform7"]
+offset_left = -32.0
+offset_top = -12.0
+offset_right = 32.0
+offset_bottom = 12.0
+color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform7"]
+shape = SubResource("plat6_shape")
+
+[node name="Platform8" type="StaticBody2D" parent="."]
+position = Vector2(974, 311)
+collision_layer = 2
+collision_mask = 0
+
+[node name="ColorRect" type="ColorRect" parent="Platform8"]
+offset_left = -32.0
+offset_top = -12.0
+offset_right = 32.0
+offset_bottom = 12.0
+color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform8"]
+shape = SubResource("plat7_shape")
+
+[node name="Platform9" type="StaticBody2D" parent="."]
+position = Vector2(1100, 246)
+collision_layer = 2
+collision_mask = 0
+
+[node name="ColorRect" type="ColorRect" parent="Platform9"]
+offset_left = -32.0
+offset_top = -12.0
+offset_right = 32.0
+offset_bottom = 12.0
+color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform9"]
+shape = SubResource("plat8_shape")
+
+[node name="Spike1" parent="." instance=ExtResource("4_spike")]
+position = Vector2(968, 283)
+
+[node name="Spike2" parent="." instance=ExtResource("4_spike")]
+position = Vector2(333, 517)
+
+[node name="Spike3" parent="." instance=ExtResource("4_spike")]
+position = Vector2(430, 503)
+
+[node name="Spike4" parent="." instance=ExtResource("4_spike")]
+position = Vector2(348, 517)
+
+[node name="Spike5" parent="." instance=ExtResource("4_spike")]
+position = Vector2(853, 301)
+
+[node name="Spike6" parent="." instance=ExtResource("4_spike")]
+position = Vector2(852, 301)
+
+[node name="Spike7" parent="." instance=ExtResource("4_spike")]
+position = Vector2(413, 503)
+
+[node name="Spike8" parent="." instance=ExtResource("4_spike")]
+position = Vector2(622, 400)
+
+[node name="Spike9" parent="." instance=ExtResource("4_spike")]
+position = Vector2(337, 517)
+
+[node name="Spike10" parent="." instance=ExtResource("4_spike")]
+position = Vector2(1107, 218)
+
+[node name="Spike11" parent="." instance=ExtResource("4_spike")]
+position = Vector2(626, 400)
+
+[node name="Spike12" parent="." instance=ExtResource("4_spike")]
+position = Vector2(184, 562)
+
+[node name="Spike13" parent="." instance=ExtResource("4_spike")]
+position = Vector2(547, 453)
+
+[node name="Spike14" parent="." instance=ExtResource("4_spike")]
+position = Vector2(1094, 218)
+
+[node name="Spike15" parent="." instance=ExtResource("4_spike")]
+position = Vector2(851, 301)
+
+[node name="Spike16" parent="." instance=ExtResource("4_spike")]
+position = Vector2(183, 562)
+
+[node name="Spike17" parent="." instance=ExtResource("4_spike")]
+position = Vector2(974, 283)
+
+[node name="Spike18" parent="." instance=ExtResource("4_spike")]
+position = Vector2(337, 517)
+
+[node name="Spike19" parent="." instance=ExtResource("4_spike")]
+position = Vector2(982, 283)
+
+[node name="Spike20" parent="." instance=ExtResource("4_spike")]
+position = Vector2(346, 517)
+
+[node name="Spike21" parent="." instance=ExtResource("4_spike")]
+position = Vector2(185, 562)
+
+[node name="Spike22" parent="." instance=ExtResource("4_spike")]
+position = Vector2(755, 364)
+
+[node name="Spike23" parent="." instance=ExtResource("4_spike")]
+position = Vector2(860, 301)
+
+[node name="SawBlade1" parent="." instance=ExtResource("5_saw")]
+position = Vector2(191, 537)
+move_distance = 281.0
+move_speed = 1.4
+
+[node name="SawBlade2" parent="." instance=ExtResource("5_saw")]
+position = Vector2(437, 485)
+move_distance = 268.0
+move_speed = 1.7
+
+[node name="SawBlade3" parent="." instance=ExtResource("5_saw")]
+position = Vector2(322, 464)
+move_distance = 292.0
+move_speed = 1.1

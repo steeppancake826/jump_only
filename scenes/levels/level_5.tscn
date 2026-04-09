@@ -1,10 +1,11 @@
-[gd_scene load_steps=13 format=3 uid="uid://level5001"]
+[gd_scene load_steps=14 format=3 uid="uid://level5001"]
 
 [ext_resource type="PackedScene" uid="uid://player001" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" uid="uid://goal001" path="res://scenes/goal.tscn" id="2_goal"]
 [ext_resource type="PackedScene" uid="uid://hud001" path="res://scenes/hud.tscn" id="3_hud"]
 [ext_resource type="PackedScene" uid="uid://spike001" path="res://scenes/spike.tscn" id="4_spike"]
 [ext_resource type="PackedScene" uid="uid://sawblade001" path="res://scenes/saw_blade.tscn" id="5_saw"]
+[ext_resource type="PackedScene" uid="uid://pausemenu001" path="res://scenes/pause_menu.tscn" id="6_pause"]
 
 [sub_resource type="RectangleShape2D" id="floor_left_shape"]
 size = Vector2(200, 24)
@@ -30,6 +31,8 @@ size = Vector2(120, 24)
 [node name="Level5" type="Node2D"]
 
 [node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("6_pause")]
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
 position = Vector2(100, 620)
