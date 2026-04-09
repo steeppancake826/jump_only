@@ -37,6 +37,8 @@ shape = SubResource("RectangleShape2D_player")
 [node name="Camera2D" type="Camera2D" parent="."]
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
 
 [connection signal="area_entered" from="HazardDetector" to="." method="_on_hazard_entered"]
 [connection signal="area_entered" from="GoalDetector" to="." method="_on_goal_entered"]

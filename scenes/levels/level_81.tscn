@@ -1,53 +1,57 @@
-[gd_scene load_steps=16 format=3 uid="uid://level81gen"]
+[gd_scene load_steps=17 format=3 uid="uid://level81gen"]
 
 [ext_resource type="PackedScene" uid="uid://player001" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" uid="uid://goal001" path="res://scenes/goal.tscn" id="2_goal"]
 [ext_resource type="PackedScene" uid="uid://hud001" path="res://scenes/hud.tscn" id="3_hud"]
-[ext_resource type="PackedScene" uid="uid://spike001" path="res://scenes/spike.tscn" id="4_spike"]
-[ext_resource type="PackedScene" uid="uid://sawblade001" path="res://scenes/saw_blade.tscn" id="5_saw"]
-[ext_resource type="PackedScene" uid="uid://pausemenu001" path="res://scenes/pause_menu.tscn" id="6_pause"]
+[ext_resource type="PackedScene" uid="uid://pausemenu001" path="res://scenes/pause_menu.tscn" id="4_pause"]
+[ext_resource type="PackedScene" uid="uid://spike001" path="res://scenes/spike.tscn" id="5_spike"]
+[ext_resource type="PackedScene" uid="uid://sawblade001" path="res://scenes/saw_blade.tscn" id="6_saw"]
+[ext_resource type="PackedScene" uid="uid://vanishplat001" path="res://scenes/vanishing_platform.tscn" id="7_vanish"]
 
 [sub_resource type="RectangleShape2D" id="floor_shape"]
 size = Vector2(1280, 24)
 
-[sub_resource type="RectangleShape2D" id="plat0_shape"]
-size = Vector2(64, 24)
-
 [sub_resource type="RectangleShape2D" id="plat1_shape"]
-size = Vector2(64, 24)
-
-[sub_resource type="RectangleShape2D" id="plat2_shape"]
-size = Vector2(48, 24)
-
-[sub_resource type="RectangleShape2D" id="plat3_shape"]
-size = Vector2(64, 24)
+size = Vector2(97, 24)
 
 [sub_resource type="RectangleShape2D" id="plat4_shape"]
-size = Vector2(80, 24)
+size = Vector2(83, 24)
 
 [sub_resource type="RectangleShape2D" id="plat5_shape"]
-size = Vector2(64, 24)
-
-[sub_resource type="RectangleShape2D" id="plat6_shape"]
-size = Vector2(64, 24)
+size = Vector2(85, 24)
 
 [sub_resource type="RectangleShape2D" id="plat7_shape"]
-size = Vector2(64, 24)
+size = Vector2(87, 24)
+
+[sub_resource type="RectangleShape2D" id="plat10_shape"]
+size = Vector2(80, 24)
+
+[sub_resource type="RectangleShape2D" id="plat13_shape"]
+size = Vector2(99, 24)
+
+[sub_resource type="RectangleShape2D" id="plat16_shape"]
+size = Vector2(91, 24)
+
+[sub_resource type="RectangleShape2D" id="plat17_shape"]
+size = Vector2(51, 24)
+
+[sub_resource type="RectangleShape2D" id="plat18_shape"]
+size = Vector2(86, 24)
 
 [node name="Level81" type="Node2D"]
 
 [node name="HUD" parent="." instance=ExtResource("3_hud")]
 
-[node name="PauseMenu" parent="." instance=ExtResource("6_pause")]
+[node name="PauseMenu" parent="." instance=ExtResource("4_pause")]
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
-position = Vector2(100, 620)
+position = Vector2(1026, 4138)
 
 [node name="Goal" parent="." instance=ExtResource("2_goal")]
-position = Vector2(1088, 205)
+position = Vector2(367, 2416)
 
 [node name="Floor" type="StaticBody2D" parent="."]
-position = Vector2(640, 660)
+position = Vector2(640, 4168)
 collision_layer = 2
 collision_mask = 0
 
@@ -61,75 +65,39 @@ color = Color(0.5, 0.5, 0.5, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
 shape = SubResource("floor_shape")
 
-[node name="Platform1" type="StaticBody2D" parent="."]
-position = Vector2(196, 585)
-collision_layer = 2
-collision_mask = 0
-
-[node name="ColorRect" type="ColorRect" parent="Platform1"]
-offset_left = -32.0
-offset_top = -12.0
-offset_right = 32.0
-offset_bottom = 12.0
-color = Color(0.5, 0.5, 0.5, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1"]
-shape = SubResource("plat0_shape")
+[node name="VanishPlatform1" parent="." instance=ExtResource("7_vanish")]
+position = Vector2(949, 4105)
 
 [node name="Platform2" type="StaticBody2D" parent="."]
-position = Vector2(327, 552)
+position = Vector2(1122, 4025)
 collision_layer = 2
 collision_mask = 0
 
 [node name="ColorRect" type="ColorRect" parent="Platform2"]
-offset_left = -32.0
+offset_left = -48.0
 offset_top = -12.0
-offset_right = 32.0
+offset_right = 48.0
 offset_bottom = 12.0
 color = Color(0.5, 0.5, 0.5, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2"]
 shape = SubResource("plat1_shape")
 
-[node name="Platform3" type="StaticBody2D" parent="."]
-position = Vector2(478, 526)
-collision_layer = 2
-collision_mask = 0
+[node name="VanishPlatform3" parent="." instance=ExtResource("7_vanish")]
+position = Vector2(1150, 3910)
 
-[node name="ColorRect" type="ColorRect" parent="Platform3"]
-offset_left = -24.0
-offset_top = -12.0
-offset_right = 24.0
-offset_bottom = 12.0
-color = Color(0.5, 0.5, 0.5, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform3"]
-shape = SubResource("plat2_shape")
-
-[node name="Platform4" type="StaticBody2D" parent="."]
-position = Vector2(586, 469)
-collision_layer = 2
-collision_mask = 0
-
-[node name="ColorRect" type="ColorRect" parent="Platform4"]
-offset_left = -32.0
-offset_top = -12.0
-offset_right = 32.0
-offset_bottom = 12.0
-color = Color(0.5, 0.5, 0.5, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform4"]
-shape = SubResource("plat3_shape")
+[node name="VanishPlatform4" parent="." instance=ExtResource("7_vanish")]
+position = Vector2(917, 3814)
 
 [node name="Platform5" type="StaticBody2D" parent="."]
-position = Vector2(692, 422)
+position = Vector2(1038, 3754)
 collision_layer = 2
 collision_mask = 0
 
 [node name="ColorRect" type="ColorRect" parent="Platform5"]
-offset_left = -40.0
+offset_left = -41.0
 offset_top = -12.0
-offset_right = 40.0
+offset_right = 41.0
 offset_bottom = 12.0
 color = Color(0.5, 0.5, 0.5, 1)
 
@@ -137,96 +105,176 @@ color = Color(0.5, 0.5, 0.5, 1)
 shape = SubResource("plat4_shape")
 
 [node name="Platform6" type="StaticBody2D" parent="."]
-position = Vector2(801, 326)
+position = Vector2(1031, 3652)
 collision_layer = 2
 collision_mask = 0
 
 [node name="ColorRect" type="ColorRect" parent="Platform6"]
-offset_left = -32.0
+offset_left = -42.0
 offset_top = -12.0
-offset_right = 32.0
+offset_right = 42.0
 offset_bottom = 12.0
 color = Color(0.5, 0.5, 0.5, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platform6"]
 shape = SubResource("plat5_shape")
 
-[node name="Platform7" type="StaticBody2D" parent="."]
-position = Vector2(961, 307)
-collision_layer = 2
-collision_mask = 0
-
-[node name="ColorRect" type="ColorRect" parent="Platform7"]
-offset_left = -32.0
-offset_top = -12.0
-offset_right = 32.0
-offset_bottom = 12.0
-color = Color(0.5, 0.5, 0.5, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform7"]
-shape = SubResource("plat6_shape")
+[node name="VanishPlatform7" parent="." instance=ExtResource("7_vanish")]
+position = Vector2(949, 3534)
 
 [node name="Platform8" type="StaticBody2D" parent="."]
-position = Vector2(1088, 245)
+position = Vector2(676, 3449)
 collision_layer = 2
 collision_mask = 0
 
 [node name="ColorRect" type="ColorRect" parent="Platform8"]
-offset_left = -32.0
+offset_left = -43.0
 offset_top = -12.0
-offset_right = 32.0
+offset_right = 43.0
 offset_bottom = 12.0
 color = Color(0.5, 0.5, 0.5, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platform8"]
 shape = SubResource("plat7_shape")
 
-[node name="Spike1" parent="." instance=ExtResource("4_spike")]
-position = Vector2(780, 644)
+[node name="VanishPlatform9" parent="." instance=ExtResource("7_vanish")]
+position = Vector2(714, 3382)
 
-[node name="Spike2" parent="." instance=ExtResource("4_spike")]
-position = Vector2(1214, 644)
+[node name="VanishPlatform10" parent="." instance=ExtResource("7_vanish")]
+position = Vector2(501, 3266)
 
-[node name="Spike3" parent="." instance=ExtResource("4_spike")]
-position = Vector2(351, 644)
+[node name="Platform11" type="StaticBody2D" parent="."]
+position = Vector2(431, 3158)
+collision_layer = 2
+collision_mask = 0
 
-[node name="Spike4" parent="." instance=ExtResource("4_spike")]
-position = Vector2(1213, 644)
+[node name="ColorRect" type="ColorRect" parent="Platform11"]
+offset_left = -40.0
+offset_top = -12.0
+offset_right = 40.0
+offset_bottom = 12.0
+color = Color(0.5, 0.5, 0.5, 1)
 
-[node name="Spike5" parent="." instance=ExtResource("4_spike")]
-position = Vector2(445, 644)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform11"]
+shape = SubResource("plat10_shape")
 
-[node name="Spike6" parent="." instance=ExtResource("4_spike")]
-position = Vector2(1068, 644)
+[node name="VanishPlatform12" parent="." instance=ExtResource("7_vanish")]
+position = Vector2(169, 3052)
 
-[node name="Spike7" parent="." instance=ExtResource("4_spike")]
-position = Vector2(1170, 644)
+[node name="VanishPlatform13" parent="." instance=ExtResource("7_vanish")]
+position = Vector2(169, 2977)
 
-[node name="Spike8" parent="." instance=ExtResource("4_spike")]
-position = Vector2(692, 644)
+[node name="Platform14" type="StaticBody2D" parent="."]
+position = Vector2(136, 2878)
+collision_layer = 2
+collision_mask = 0
 
-[node name="Spike9" parent="." instance=ExtResource("4_spike")]
-position = Vector2(419, 644)
+[node name="ColorRect" type="ColorRect" parent="Platform14"]
+offset_left = -49.0
+offset_top = -12.0
+offset_right = 49.0
+offset_bottom = 12.0
+color = Color(0.5, 0.5, 0.5, 1)
 
-[node name="Spike10" parent="." instance=ExtResource("4_spike")]
-position = Vector2(1064, 644)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform14"]
+shape = SubResource("plat13_shape")
 
-[node name="SawBlade1" parent="." instance=ExtResource("5_saw")]
-position = Vector2(119, 552)
-move_distance = 299.0
-move_speed = 1.1
+[node name="VanishPlatform15" parent="." instance=ExtResource("7_vanish")]
+position = Vector2(181, 2818)
 
-[node name="SawBlade2" parent="." instance=ExtResource("5_saw")]
-position = Vector2(232, 489)
-move_distance = 313.0
-move_speed = 1.3
+[node name="VanishPlatform16" parent="." instance=ExtResource("7_vanish")]
+position = Vector2(295, 2744)
 
-[node name="SawBlade3" parent="." instance=ExtResource("5_saw")]
-position = Vector2(535, 484)
-move_distance = 314.0
-move_speed = 1.5
+[node name="Platform17" type="StaticBody2D" parent="."]
+position = Vector2(272, 2625)
+collision_layer = 2
+collision_mask = 0
 
-[node name="SawBlade4" parent="." instance=ExtResource("5_saw")]
-position = Vector2(669, 428)
-move_distance = 312.0
-move_speed = 1.5
+[node name="ColorRect" type="ColorRect" parent="Platform17"]
+offset_left = -45.0
+offset_top = -12.0
+offset_right = 45.0
+offset_bottom = 12.0
+color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform17"]
+shape = SubResource("plat16_shape")
+
+[node name="Platform18" type="StaticBody2D" parent="."]
+position = Vector2(373, 2536)
+collision_layer = 2
+collision_mask = 0
+
+[node name="ColorRect" type="ColorRect" parent="Platform18"]
+offset_left = -25.0
+offset_top = -12.0
+offset_right = 25.0
+offset_bottom = 12.0
+color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform18"]
+shape = SubResource("plat17_shape")
+
+[node name="Platform19" type="StaticBody2D" parent="."]
+position = Vector2(367, 2456)
+collision_layer = 2
+collision_mask = 0
+
+[node name="ColorRect" type="ColorRect" parent="Platform19"]
+offset_left = -43.0
+offset_top = -12.0
+offset_right = 43.0
+offset_bottom = 12.0
+color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform19"]
+shape = SubResource("plat18_shape")
+
+[node name="Spike1" parent="." instance=ExtResource("5_spike")]
+position = Vector2(1045, 3726)
+
+[node name="Spike2" parent="." instance=ExtResource("5_spike")]
+position = Vector2(421, 3130)
+
+[node name="Spike3" parent="." instance=ExtResource("5_spike")]
+position = Vector2(158, 2850)
+
+[node name="Spike4" parent="." instance=ExtResource("5_spike")]
+position = Vector2(278, 2597)
+
+[node name="Spike5" parent="." instance=ExtResource("5_spike")]
+position = Vector2(369, 2508)
+
+[node name="Spike6" parent="." instance=ExtResource("5_spike")]
+position = Vector2(386, 2428)
+
+[node name="Spike7" parent="." instance=ExtResource("5_spike")]
+position = Vector2(633, 4140)
+
+[node name="Spike8" parent="." instance=ExtResource("5_spike")]
+position = Vector2(684, 4140)
+
+[node name="SawBlade1" parent="." instance=ExtResource("6_saw")]
+position = Vector2(655, 3404)
+move_distance = 201.0
+move_speed = 1.8
+
+[node name="SawBlade2" parent="." instance=ExtResource("6_saw")]
+position = Vector2(322, 2516)
+move_distance = 166.0
+move_speed = 2.5
+
+[node name="SawBlade3" parent="." instance=ExtResource("6_saw")]
+position = Vector2(120, 3138)
+move_distance = 172.0
+move_speed = 2.8
+
+[node name="SawBlade4" parent="." instance=ExtResource("6_saw")]
+position = Vector2(1079, 2919)
+move_distance = 267.0
+move_speed = 1.8
+
+[node name="SawBlade5" parent="." instance=ExtResource("6_saw")]
+position = Vector2(1171, 3227)
+move_distance = 178.0
+move_speed = 2.0
